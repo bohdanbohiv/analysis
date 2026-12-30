@@ -83,13 +83,15 @@ theorem integ_of_uniform_cts {I: BoundedInterval} {f:ℝ → ℝ} (hf: UniformCo
 theorem integ_of_cts {a b:ℝ} {f:ℝ → ℝ} (hf: ContinuousOn f (Icc a b)) :
   IntegrableOn f (Icc a b) := integ_of_uniform_cts (UniformContinuousOn.of_continuousOn hf)
 
-example : ContinuousOn (fun x:ℝ ↦ 1/x) (Icc 0 1) := by sorry
+/-- Corollary 11.5.2 (sharpness) (a) -/
+example : ¬ ContinuousOn (fun x:ℝ ↦ 1/x) (Icc 0 1) := by sorry
 
+/-- Corollary 11.5.2 (sharpness) (b) -/
 example : ¬ IntegrableOn (fun x:ℝ ↦ 1/x) (Icc 0 1) := by sorry
 
 open PiecewiseConstantOn ConstantOn in
 set_option maxHeartbeats 300000 in
-/-- Proposition 11.5.3-/
+/-- Proposition 11.5.3 -/
 theorem integ_of_bdd_cts {I: BoundedInterval} {f:ℝ → ℝ} (hbound: BddOn f I)
   (hf: ContinuousOn f I) : IntegrableOn f I := by
   -- This proof is written to follow the structure of the original text.
@@ -190,7 +192,7 @@ theorem integ_of_bdd_cts {I: BoundedInterval} {f:ℝ → ℝ} (hbound: BddOn f I
       rw [PiecewiseConstantOn.integ_congr g'const_right, integ_const, Irightlen]
     have g'integ5 : PiecewiseConstantOn.integ g' I' = PiecewiseConstantOn.integ g I' := by
       apply PiecewiseConstantOn.integ_congr; grind [mem_iff]
-    grind
+    linarith
   exact ⟨ hbound, by linarith [nonneg_of_le_const_mul_eps this] ⟩
 
 /-- Definition 11.5.4 -/
@@ -203,14 +205,19 @@ noncomputable abbrev f_11_5_5 : ℝ → ℝ := fun x ↦
   else if x = 2 then 7
   else x^3
 
+/-- Example 11.5.5 (a) -/
 example : ¬ ContinuousOn f_11_5_5 (Icc 1 3) := by sorry
 
+/-- Example 11.5.5 (b) -/
 example : ContinuousOn f_11_5_5 (Ico 1 2) := by sorry
 
+/-- Example 11.5.5 (c) -/
 example : ContinuousOn f_11_5_5 (Icc 2 2) := by sorry
 
+/-- Example 11.5.5 (d) -/
 example : ContinuousOn f_11_5_5 (Ioc 2 3) := by sorry
 
+/-- Example 11.5.5 (e) -/
 example : PiecewiseContinuousOn f_11_5_5 (Icc 1 3) := by sorry
 
 /-- Proposition 11.5.6 / Exercise 11.5.1 -/

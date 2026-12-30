@@ -129,8 +129,8 @@ instance Nat.addCommMonoid : AddCommMonoid Nat where
     textbook. -/
 example (a b c d : Nat) : (a + b) + (c + 0 + d) = (b + c) + (d + a) := by abel
 
-/-- Definition 2.2.7 (Positive natural numbers).-/
-def Nat.IsPos (n : Nat) : Prop := n ≠ 0
+/-- Definition 2.2.7 (Positive natural numbers). -/
+def Nat.IsPos (n:Nat) : Prop := n ≠ 0
 
 theorem Nat.isPos_iff (n : Nat) : n.IsPos ↔ n ≠ 0 := by rfl
 
@@ -190,7 +190,7 @@ lemma Nat.uniq_succ_eq (a : Nat) (ha : a.IsPos) : ∃! b, b++ = a := by
   rw [hx, hy]
 
 /-- Definition 2.2.11 (Ordering of the natural numbers).
-    This defines the {kw (of := «term_≤_»)}`≤` notation on the natural numbers. -/
+    This defines the {kw! (of := «term_≤_»)}`≤` notation on the natural numbers. -/
 instance Nat.instLE : LE Nat where
   le n m := ∃ a : Nat, m = n + a
 
@@ -247,8 +247,8 @@ theorem Nat.succ_gt_self (n : Nat) : n++ > n := by
 
 /-- Proposition 2.2.12 (Basic properties of order for natural numbers) / Exercise 2.2.3
 
-(a) (Order is reflexive). Compare with Mathlib's {name}`Nat.le_refl`.-/
-theorem Nat.ge_refl (a : Nat) : a ≥ a := by
+(a) (Order is reflexive). Compare with Mathlib's {name}`Nat.le_refl`. -/
+theorem Nat.ge_refl (a:Nat) : a ≥ a := by
   rewrite [ge_iff_le, le_iff]
   use 0
   rw [add_zero]
@@ -283,8 +283,8 @@ theorem Nat.ge_antisymm {a b : Nat} (hab : a ≥ b) (hba : b ≥ a) : a = b := b
   rewrite [(add_eq_zero _ _ h).left, add_zero] at hn
   exact hn
 
-/-- (d) (Addition preserves order). Compare with Mathlib's {name}`Nat.add_le_add_right`. -/
-theorem Nat.add_ge_add_right (a b c : Nat) : a ≥ b ↔ a + c ≥ b + c := by
+/-- (d) (Addition preserves order, ≥).  Compare with Mathlib's {name}`Nat.add_le_add_right`. -/
+theorem Nat.add_ge_add_right (a b c:Nat) : a ≥ b ↔ a + c ≥ b + c := by
   constructor
   · intro h
     rewrite [ge_iff_le, le_iff] at *
@@ -299,16 +299,16 @@ theorem Nat.add_ge_add_right (a b c : Nat) : a ≥ b ↔ a + c ≥ b + c := by
   apply add_left_cancel at h
   exact h
 
-/-- (d) (Addition preserves order). Compare with Mathlib's {name}`Nat.add_le_add_left`. -/
-theorem Nat.add_ge_add_left (a b c : Nat) : a ≥ b ↔ c + a ≥ c + b := by
+/-- (d) (Addition preserves order, ≥).  Compare with Mathlib's {name}`Nat.add_le_add_left`. -/
+theorem Nat.add_ge_add_left (a b c:Nat) : a ≥ b ↔ c + a ≥ c + b := by
   simp only [add_comm]
   exact add_ge_add_right _ _ _
 
-/-- (d) (Addition preserves order). Compare with Mathlib's {name}`Nat.add_le_add_right`. -/
-theorem Nat.add_le_add_right (a b c : Nat) : a ≤ b ↔ a + c ≤ b + c := add_ge_add_right _ _ _
+/-- (d) (Addition preserves order, ≤).  Compare with Mathlib's {name}`Nat.add_le_add_right`. -/
+theorem Nat.add_le_add_right (a b c:Nat) : a ≤ b ↔ a + c ≤ b + c := add_ge_add_right _ _ _
 
-/-- (d) (Addition preserves order). Compare with Mathlib's {name}`Nat.add_le_add_left`. -/
-theorem Nat.add_le_add_left (a b c : Nat) : a ≤ b ↔ c + a ≤ c + b := add_ge_add_left _ _ _
+/-- (d) (Addition preserves order, ≤).  Compare with Mathlib's {name}`Nat.add_le_add_left`. -/
+theorem Nat.add_le_add_left (a b c:Nat) : a ≤ b ↔ c + a ≤ c + b := add_ge_add_left _ _ _
 
 /-- (e) a < b iff a++ ≤ b. Compare with Mathlib's {name}`Nat.succ_le_iff`. -/
 theorem Nat.lt_iff_succ_le (a b : Nat) : a < b ↔ a++ ≤ b := by
@@ -359,7 +359,7 @@ theorem Nat.lt_iff_add_pos (a b : Nat) : a < b ↔ ∃ d : Nat, d.IsPos ∧ b = 
   rw [succ_add, ←add_succ, h, hn]
 
 /-- If a < b then a ̸= b, -/
-theorem Nat.ne_of_lt (a b : Nat) : a < b → a ≠ b := by
+theorem Nat.ne_of_lt (a b:Nat) : a < b → a ≠ b := by
   intro h; exact h.2
 
 /-- if a > b then a ̸= b. -/
@@ -487,10 +487,10 @@ instance Nat.instLinearOrder : LinearOrder Nat where
 example (a b c d : Nat) (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d)
         (hda : d ≤ a) : a = c := by order
 
-/-- An illustration of the {tactic}`calc` tactic with
-    {kw (of := «term_≤_»)}`≤`/{kw (of := «term_<_»)}`<`. -/
-example (a b c d e : Nat) (hab : a ≤ b) (hbc : b < c) (hcd : c ≤ d)
-        (hde : d ≤ e) : a + 0 < e := by
+/-- An illustration of the {tactic}`calc` tactic with {kw! (of := «term_≤_»)}`≤`/
+    {kw (of :=«term_<_»)}`<`. -/
+example (a b c d e:Nat) (hab: a ≤ b) (hbc: b < c) (hcd: c ≤ d)
+        (hde: d ≤ e) : a + 0 < e := by
   calc
     a + 0 = a := by simp
         _ ≤ b := hab

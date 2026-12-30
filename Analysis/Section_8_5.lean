@@ -102,7 +102,7 @@ example (n:ℤ): ¬ IsMin n ∧ ¬ IsMax n := by sorry
 theorem WellFoundedLT.iff (X:Type) [LinearOrder X] :
   WellFoundedLT X ↔ ∀ A:Set X, A.Nonempty → ∃ x:A, IsMin x := by
   unfold WellFoundedLT IsMin
-  rw [isWellFounded_iff, WellFounded.wellFounded_iff_has_min]
+  rw [WellFounded.wellFounded_iff_has_min]
   peel with A hA; constructor
   . intro ⟨ x, hxA, h ⟩; use ⟨ x, hxA ⟩; intro ⟨ y, hy ⟩ this; specialize h y hy
     simp at *; order
@@ -123,12 +123,13 @@ example : ¬ WellFoundedLT ℤ := by sorry
 example : ¬ WellFoundedLT ℚ := by sorry
 example : ¬ WellFoundedLT ℝ := by sorry
 
-/-- Exercise 8.5.8 -/
+/-- Exercise 8.5.8 (i) -/
 theorem IsMax.ofFinite {X:Type} [LinearOrder X] [Finite X] [Nonempty X] : ∃ x:X, IsMax x := by sorry
 
+/-- Exercise 8.5.8 (ii) -/
 theorem IsMin.ofFinite {X:Type} [LinearOrder X] [Finite X] [Nonempty X] : ∃ x:X, IsMin x := by sorry
 
-/-- Exercise 8.5.8 -/
+/-- Exercise 8.5.8 (iii) -/
 theorem WellFoundedLT.ofFinite {X:Type} [LinearOrder X] [Finite X] : WellFoundedLT X := by sorry
 
 example {X:Type} [LinearOrder X] [WellFoundedLT X] (A: Set X) : WellFoundedLT A := by sorry
@@ -139,9 +140,10 @@ theorem WellFoundedLT.subset {X:Type} [PartialOrder X] {A B: Set X} (hA: IsTotal
   rw [iff' hA] at hwell; rw [iff' (hA.subset hAB)]; intro C hC
   have ⟨ ⟨ ⟨ x, hx ⟩, hx' ⟩, hmin ⟩ := hwell ((B.embeddingOfSubset _ hAB) '' C) (by aesop)
   simp at hx'; choose y hy hyC this using hx'; use ⟨ _, hyC ⟩
-  simp_all [IsMin, Set.embeddingOfSubset]
-  intro a ha_B ha_C
-  apply hmin _ (hAB ha_B) <;> trivial
+  have hyx : y = x := congrArg Subtype.val this
+  subst hyx
+  intro ⟨ ⟨ a, ha_B ⟩, ha_C ⟩ h
+  exact hmin (b := ⟨ ⟨ a, hAB ha_B ⟩, ⟨ ⟨ a, ha_B ⟩, ha_C, rfl ⟩ ⟩) h
 
 /-- Proposition 8.5.10 / Exercise 8.5.10 -/
 theorem WellFoundedLT.strong_induction {X:Type} [LinearOrder X] [WellFoundedLT X] {P:X → Prop}
@@ -172,7 +174,7 @@ example : ¬ IsStrictUpperBound (.Icc 1 2: Set ℝ) 2 := by sorry
 
 example : IsStrictUpperBound (.Icc 1 2: Set ℝ) 3 := by sorry
 
-/-- A convenient way to simplify the notion of having {name}`x₀` as a minimal element.-/
+/-- A convenient way to simplify the notion of having {name}`x₀` as a minimal element. -/
 theorem IsMin.iff_lowerbound {X:Type} [PartialOrder X] {Y: Set X} (hY: IsTotal Y) (x₀ : X) : (∃ hx₀ : x₀ ∈ Y, IsMin (⟨ x₀, hx₀ ⟩:Y)) ↔ x₀ ∈ Y ∧ ∀ x ∈ Y, x₀ ≤ x := by
   constructor
   . rintro ⟨ hx₀, hmin ⟩; simp [IsMin, hx₀] at *
@@ -189,7 +191,7 @@ theorem IsMin.iff_lowerbound' {X:Type} [PartialOrder X] {Y: Set X} (hY: IsTotal 
 /-- Exercise 8.5.11 -/
 example {X:Type} [PartialOrder X] {Y Y':Set X} (hY: IsTotal Y) (hY': IsTotal Y') (hY_well: WellFoundedLT Y) (hY'_well: WellFoundedLT Y') (hYY': IsTotal (Y ∪ Y': Set X)) : WellFoundedLT (Y ∪ Y': Set X) := by sorry
 
-/-- Lemma 8.5.14-/
+/-- Lemma 8.5.14 -/
 theorem WellFoundedLT.partialOrder {X:Type} [PartialOrder X] (x₀ : X) : ∃ Y : Set X, IsTotal Y ∧ WellFoundedLT Y ∧ (∃ hx₀ : x₀ ∈ Y, IsMin (⟨ x₀, hx₀ ⟩: Y)) ∧ ¬ ∃ x, IsStrictUpperBound Y x := by
   -- This proof is based on the original text with some technical simplifications.
 
@@ -281,7 +283,7 @@ theorem WellFoundedLT.partialOrder {X:Type} [PartialOrder X] (x₀ : X) : ∃ Y 
     intro x hx hxx₀
     rcases hx with rfl | hx
     . unfold sY_infty; congr 1
-      symm; apply Subtype.val_injective; convert hF _
+      symm; apply Subtype.val_injective; convert hF _ using 1
       . ext; simp; constructor
         . grind
         rintro ⟨ _ | _, _ ⟩
@@ -497,7 +499,7 @@ def WellOrderedSubset.empty (X : Type) : WellOrderedSubset X where
   ord := { PartialOrder.discrete (∅ : Set X) with
     le_total := fun ⟨_, h⟩ ↦ h.elim
     toDecidableLE := fun ⟨_, h⟩ ↦ h.elim }
-  wf := ⟨⟨fun ⟨_, h⟩ ↦ h.elim⟩⟩
+  wf := ⟨fun ⟨_, h⟩ ↦ h.elim⟩
 
 theorem WellOrderedSubset.empty_isMin (X : Type) :
     @IsMin (WellOrderedSubset X) (instPartialOrder X).toPreorder.toLE

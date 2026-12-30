@@ -320,7 +320,7 @@ theorem Nat.pow_one (m : Nat) : m ^ (1 : Nat) = m := by
   rewrite [←zero_succ, pow_succ]; simp
 
 /-- Exercise 2.3.4 -/
-theorem Nat.sq_add_eq (a b : Nat) :
+theorem Nat.sq_add_eq (a b: Nat) :
     (a + b) ^ (2 : Nat) = a ^ (2 : Nat) + 2 * a * b + b ^ (2 : Nat) := by
   rewrite [←one_succ, pow_succ, pow_one]
   ring_nf

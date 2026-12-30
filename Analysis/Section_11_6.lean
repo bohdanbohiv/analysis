@@ -20,7 +20,7 @@ namespace Chapter11
 open Chapter9 BoundedInterval
 
 set_option maxHeartbeats 300000 in
-/-- Proposition 11.6.1 -/
+/-- Proposition 11.6.1 (i) -/
 theorem integ_of_monotone {a b:ℝ} {f:ℝ → ℝ} (hf: MonotoneOn f (Icc a b)) :
   IntegrableOn f (Icc a b) := by
   -- This proof is adapted from the structure of the original text.
@@ -38,7 +38,8 @@ theorem integ_of_monotone {a b:ℝ} {f:ℝ → ℝ} (hf: MonotoneOn f (Icc a b))
     have hbeq : b = a + δ*N := by simp [δ]; field_simp; linarith
     set e : ℕ ↪ BoundedInterval := {
       toFun j := Ico (a + δ*j) (a + δ*(j+1))
-      inj' j k hjk := by simp at hjk; obtain _ | _ := hjk <;> linarith
+      inj' := show Function.Injective _ by
+        intro j k hjk; simp at hjk; obtain _ | _ := hjk <;> linarith
     }
     set P : Partition I := {
       intervals := insert (Icc b b) (.map e (.range N))
@@ -130,16 +131,17 @@ theorem integ_of_monotone {a b:ℝ} {f:ℝ → ℝ} (hf: MonotoneOn f (Icc a b))
   linarith [nonneg_of_le_const_mul_eps this]
 
 
-/-- Proposition 11.6.1 -/
+/-- Proposition 11.6.1 (ii) -/
 theorem integ_of_antitone {a b:ℝ} {f:ℝ → ℝ} (hf: AntitoneOn f (Icc a b)) :
   IntegrableOn f (Icc a b) := by
   rw [←neg_neg f]; apply (integ_of_monotone _).neg.1; convert hf.neg using 1
 
-/-- Corollary 11.6.3 / Exercise 11.6.1 -/
+/-- Corollary 11.6.3 (i) / Exercise 11.6.1 -/
 theorem integ_of_bdd_monotone {I:BoundedInterval} {f:ℝ → ℝ} (hbound: BddOn f I)
   (hf: MonotoneOn f I) : IntegrableOn f I := by
   sorry
 
+/-- Corollary 11.6.3 (ii) / Exercise 11.6.1 -/
 theorem integ_of_bdd_antitone {I:BoundedInterval} {f:ℝ → ℝ} (hbound: BddOn f I)
   (hf: AntitoneOn f I) : IntegrableOn f I := by
   sorry
@@ -153,10 +155,11 @@ theorem summable_iff_integ_of_antitone {f:ℝ → ℝ} (hnon: ∀ x ≥ 0, f x �
 -- Exercise 11.6.2: Formulate a reasonable notion of a piecewise monotone function, and then
 -- show that all bounded piecewise monotone functions are Riemann integrable.
 
-/-- Exercise 11.6.4 -/
+/-- Exercise 11.6.4 (a) -/
 example : ∃ (f:ℝ → ℝ), (∀ x ≥ 0, f x ≥ 0) ∧ Summable (fun n:ℕ ↦ f n) ∧ ¬ ∃ M, ∀ N ≥ 0, integ f (Icc 0 N) ≤ M := by
   sorry
 
+/-- Exercise 11.6.4 (b) -/
 example : ∃ (f:ℝ → ℝ), (∀ x ≥ 0, f x ≥ 0) ∧ ¬ Summable (fun n:ℕ ↦ f n) ∧ ∃ M, ∀ N ≥ 0, integ f (Icc 0 N) ≤ M := by
   sorry
 

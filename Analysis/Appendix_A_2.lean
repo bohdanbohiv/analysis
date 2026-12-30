@@ -19,7 +19,7 @@ example {X Y : Prop} (hXY : X → Y) (hX : X) : Y := by
 example {X Y : Prop} (hXY : X → Y) (hX : X) : Y := hXY hX
 
 example {X Y : Prop} (hXY : X → Y) (h : ¬Y) : ¬X := by
-  contrapose! h
+  contrapose h
   exact hXY h
 
 theorem example_A_2_1 (x : ℤ) : x=2 → x^2=4 := by
@@ -50,7 +50,7 @@ example {X Y : Prop} : X → Y ↔ (¬X) ≥ ¬Y := by
 
 example {John_left_at_five John_here_now : Prop} (h1 : John_left_at_five → John_here_now)
     (h2 : ¬John_here_now) : ¬John_left_at_five := by
-  contrapose! h2
+  contrapose h2
   exact h1 h2
 
 example {Washington_capital_US : Prop} (h : Washington_capital_US) :
@@ -65,9 +65,8 @@ example : (2+2:ℤ)=5 → 4=(10-4:ℤ) := by
   intro h
   have : (4 + 4:ℤ) = 10 := by
     replace h := congr(2*$h)
-    convert h using 1
-  rewrite [←eq_sub_iff_add_eq] at this
-  exact this
+    convert h using 1 <;> norm_num
+  rwa [←eq_sub_iff_add_eq] at this
 
 /-- Theorem A.2.4 -/
 theorem theorem_A_2_4 (n : ℤ) : Even (n * (n+1)) := by

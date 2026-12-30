@@ -232,7 +232,7 @@ theorem Equiv.uniq {P Q : PeanoAxioms} (equiv1 equiv2 : PeanoAxioms.Equiv P Q) :
   intro n h
   rw [equiv_succ1 n, equiv_succ2 n, h]
 
-/-- A sample result: recursion is well-defined on any structure obeying the Peano axioms-/
+/-- A sample result: recursion is well-defined on any structure obeying the Peano axioms -/
 theorem Nat.recurse_uniq {P : PeanoAxioms} (f: P.Nat → P.Nat → P.Nat) (c: P.Nat) :
     ∃! (a: P.Nat → P.Nat), a P.zero = c ∧ ∀ n, a (P.succ n) = f n (a n) := by
   set p_eq_n := Equiv.mk' P Chapter2_Nat

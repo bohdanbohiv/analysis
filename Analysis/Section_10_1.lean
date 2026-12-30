@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Slope
 /-!
 # Analysis I, Section 10.1: Basic definitions
 
@@ -122,7 +123,7 @@ theorem _root_.ContinuousWithinAt.of_differentiableWithinAt {X: Set ℝ} {x₀ :
   ContinuousWithinAt f X x₀ := by
   sorry
 
-/-Definition 10.1.11 (Differentiability on a domain)-/
+-- Definition 10.1.11 (Differentiability on a domain)
 #check DifferentiableOn.eq_1
 
 /-- Corollary 10.1.12 -/
@@ -188,7 +189,7 @@ theorem _root_.HasDerivWithinAt.of_comp {X Y: Set ℝ} {x₀ y₀ f'x₀ g'y₀:
 
 /-- Exercise 10.1.5 -/
 theorem _root_.HasDerivWithinAt.of_pow (n:ℕ) (x₀:ℝ) : HasDerivWithinAt (fun x ↦ x^n)
-(n * x₀^((n:ℤ)-1)) .univ x₀ := by
+    (n * x₀^((n:ℤ)-1)) .univ x₀ := by
   sorry
 
 /-- Exercise 10.1.6 -/

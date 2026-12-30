@@ -75,11 +75,11 @@ example {X Y : Prop} (hXY : X ∧ Y) : Y := by
   exact hXY.right
 
 example {X Y : Prop} (hX : ¬X) : ¬(X ∧ Y) := by
-  contrapose! hX
+  contrapose hX
   exact hX.left
 
 example {X Y : Prop} (hY : ¬Y) : ¬(X ∧ Y) := by
-  contrapose! hY
+  contrapose hY
   exact hY.right
 
 example : 2+2=4 ∧ 3+3=6 := by
@@ -120,7 +120,7 @@ example : 2+2=4 ∨ 2353+5931=7284 := by
   left
   rfl
 
-#check Xor'
+#check Xor
 
 /-- Negation -/
 example {X : Prop} : ¬ X=True ↔ X=False := by
@@ -214,10 +214,10 @@ example {X Y Z : Prop} (hXY : X ↔ Y) (hXZ : X ↔ Z) : [X, Y, Z].TFAE := by
   tfae_have 1 ↔ 3 := by exact hXZ  -- This line is optional
   tfae_finish
 
-/-- Note for the {name (full := List.TFAE.out)}`out` method that one indexes starting from 0, in
-    contrast to the {tactic}`tfae_have` tactic. -/
-example {X Y Z : Prop} (h : [X, Y, Z].TFAE) : X ↔ Y := by
-  exact h.out 0 1
+/-- Note that the {name (full := List.TFAE.out)}`out` method indexes starting from 1, just like
+the {tactic}`tfae_have` tactic. -/
+example {X Y Z:Prop} (h: [X,Y,Z].TFAE) : X ↔ Y := by
+  exact h.out 1 2
 
 /-- Exercise A.1.1 -/
 example {X Y : Prop} : ¬((X ∨ Y) ∧ ¬(X ∧ Y)) ↔ (X ↔ Y) := by
@@ -241,8 +241,8 @@ example {X Y : Prop} : ¬((X ∨ Y) ∧ ¬(X ∧ Y)) ↔ (X ↔ Y) := by
   exact ⟨h.mpr y, y⟩
 
 /-- Exercise A.1.2 -/
-example {X Y : Prop} : ¬(X ↔ Y) ↔ Xor' X Y := by
-  unfold Xor'
+example {X Y : Prop} : ¬(X ↔ Y) ↔ Xor X Y := by
+  unfold Xor
   rewrite [iff_comm]
   rewrite [iff_not_comm]
   rewrite [not_or]

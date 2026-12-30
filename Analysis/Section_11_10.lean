@@ -56,7 +56,7 @@ theorem PiecewiseConstantOn.RS_integ_eq_integ_of_mul_deriv
     _ = _ := by
       congr
       have hJsub (hJab : J.a ≤ J.b) : J ⊆ Ioo (J.a - 1) (J.b + 1) :=
-        (subset_Icc J).trans (by simp [subset_iff, Set.Icc_subset_Ioo_iff hJab])
+        _root_.trans (subset_Icc J) (by simp [subset_iff, Set.Icc_subset_Ioo_iff hJab])
       obtain hJab | hJab := le_iff_eq_or_lt.mp (length_nonneg J)
       . rw [(integ_on_subsingleton hJab.symm).2]
         simp [le_iff_lt_or_eq] at hJab; obtain hJab | hJab := hJab
@@ -65,7 +65,7 @@ theorem PiecewiseConstantOn.RS_integ_eq_integ_of_mul_deriv
       simp [length] at hJab
       rw [α_length_of_cts ?_ ?_ ?_ (hJsub ?_) hαcont.continuousOn ]
       . have : Icc J.a J.b ⊆ Icc a b := by
-          have := closure_mono $ (subset_iff _ _).mp $ (Ioo_subset J).trans $ P.contains _ hJ
+          have := closure_mono $ (subset_iff _ _).mp $ _root_.trans (Ioo_subset J) (P.contains _ hJ)
           simpa [closure_Ioo (show J.a ≠ J.b by linarith), subset_iff] using this
         calc
           _ = Chapter11.integ α' (Icc J.a J.b) := (hα'.mono' this).eq (subset_Icc J) rfl rfl
@@ -125,7 +125,7 @@ theorem RS_integ_eq_integ_of_mul_deriv
     upper_integral (f * α') (Icc a b) := lower_integral_le_upper hfα'_bound
   refine ⟨ ⟨ hfα'_bound, ?_ ⟩, ?_ ⟩ <;> linarith
 
-/-- Lemma 11.10.5 / Exercise 11.10.2-/
+/-- Lemma 11.10.5 / Exercise 11.10.2 -/
 theorem PiecewiseConstantOn.RS_integ_of_comp {a b:ℝ} (hab: a < b) {φ f:ℝ → ℝ}
   (hφ_cont: Continuous φ) (hφ_mono: Monotone φ) (hf: PiecewiseConstantOn f (Icc (φ a) (φ b))) :
   PiecewiseConstantOn (f ∘ φ) (Icc a b) ∧ RS_integ (f ∘ φ) (Icc a b) φ =
@@ -134,7 +134,7 @@ theorem PiecewiseConstantOn.RS_integ_of_comp {a b:ℝ} (hab: a < b) {φ f:ℝ �
   choose P' hf using hf
   set P := P'.remove_empty
   replace hf : PiecewiseConstantWith f P := by
-    intro J hJ; simp [P, (· ∈ ·)] at hJ; exact hf J hJ.1
+    intro J hJ; simp [P, Partition.mem_def] at hJ; exact hf J hJ.1
   rw [integ_def hf]
   unfold PiecewiseConstantWith.integ
   set φ_inv : P.intervals → Set ℝ := fun J ↦ { x:ℝ | x ∈ Set.Icc a b ∧ φ x ∈ (J:Set ℝ) }
@@ -175,7 +175,7 @@ theorem PiecewiseConstantOn.RS_integ_of_comp {a b:ℝ} (hab: a < b) {φ f:ℝ �
     exact this h1.2
   ext; apply (P.exists_unique _ h3).unique <;> simp [J.property, K.property, mem_iff, h1, h2]
 
-/-- Proposition 11.10.6 (Change of variables formula II)-/
+/-- Proposition 11.10.6 (Change of variables formula II). -/
 theorem RS_integ_of_comp {a b:ℝ} (hab: a < b) {φ f: ℝ → ℝ}
   (hφ_cont: Continuous φ) (hφ_mono: Monotone φ) (hf: IntegrableOn f (Icc (φ a) (φ b))) :
   RS_IntegrableOn (f ∘ φ) (Icc a b) φ ∧
@@ -205,7 +205,7 @@ theorem RS_integ_of_comp {a b:ℝ} (hab: a < b) {φ f: ℝ → ℝ}
     lower_RS_integral_le_upper hfφ_bdd hφ_mono
   refine ⟨ ⟨ hfφ_bdd, ?_ ⟩, ?_ ⟩ <;> linarith
 
-/-- Proposition 11.10.7 (Change of variables formula III)-/
+/-- Proposition 11.10.7 (Change of variables formula III). -/
 theorem integ_of_comp {a b:ℝ} (hab: a < b) {φ f: ℝ → ℝ}
   (hφ_diff: DifferentiableOn ℝ φ (Icc a b))
   (hφ_cont: Continuous φ) (hφ_mono: Monotone φ)
@@ -218,10 +218,10 @@ theorem integ_of_comp {a b:ℝ} (hab: a < b) {φ f: ℝ → ℝ}
  have h2 := RS_integ_eq_integ_of_mul_deriv hab hφ_mono hφ_diff hφ_cont hφ' h1.1
  refine ⟨ h2.1, by aesop ⟩
 
-/-- Exercise 11.10.3-/
+/-- Exercise 11.10.3 -/
 example {a b:ℝ} (hab: a < b) {f: ℝ → ℝ} (hf: IntegrableOn f (Icc a b)) :
   IntegrableOn (fun x ↦ f (-x)) (Icc (-b) (-a)) ∧
-  integ (fun x ↦ f (-x)) (Icc (-b) (-a)) = -integ f (Icc a b) := by
+  integ (fun x ↦ f (-x)) (Icc (-b) (-a)) = integ f (Icc a b) := by
   sorry
 
 /- Exercise 11.10.4: state and prove a version of `integ_of_comp` in which `φ` is `Antitone` rather than `Monotone`. -/
